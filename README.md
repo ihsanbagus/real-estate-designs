@@ -26,26 +26,16 @@ This project features 4 distinct landing page design variants for a real estate 
 
 ---
 
-### 🎨 Design Catalog
+### 📸 Screenshots Catalog
 
-| Variant | Style | Filename |
-|---------|-------|----------|
-| **Apple** | Luxury / Cinematic | `index.html` |
-| **Airbnb** | Warm / Photography | `index-airbnb.html` |
-| **Stripe** | Trust / Polished | `index-stripe.html` |
-| **Neo-Brutalist**| Bold / Brutal | `index-brutalist.html` |
-| **Gallery** | Comparison View | `gallery.html` |
-
----
-
-### 🚀 Getting Started
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ihsanbagus/real-estate-designs.git
-   ```
-2. Open `gallery.html` in your browser to compare all designs.
+| Variant | Screenshot |
+|---------|------------|
+| **Apple** | ![Apple](screenshots/apple.png) |
+| **Airbnb** | ![Airbnb](screenshots/airbnb.png) |
+| **Stripe** | ![Stripe](screenshots/stripe.png) |
+| **Neo-Brutalist**| ![Brutalist](screenshots/brutalist.png) |
+| **Gallery** | ![Gallery](screenshots/gallery.png) |
 
 ---
 
-Developed by **Ihsan Bagus** & **Hermes Agent**.
+Developed by **Ihsan Bagus**.
