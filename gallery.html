@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate | Design Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', system-ui, sans-serif; background: #f5f5f5; margin: 0; padding: 40px 20px; }
+h1 { text-align: center; font-size: 32px; margin-bottom: 8px; }
+.subtitle { text-align: center; color: #666; margin-bottom: 40px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; max-width: 1400px; margin: 0 auto; }
+.card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e5e5e5; transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+.preview { height: 280px; overflow: hidden; position: relative; background: #eee; }
+.preview iframe { width: 200%; height: 200%; transform: scale(0.5); transform-origin: 0 0; border: none; pointer-events: none; }
+.info { padding: 16px 20px; }
+.info h2 { font-size: 16px; margin: 0 0 4px; }
+.info p { font-size: 13px; color: #888; margin: 0 0 12px; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-right: 6px; }
+.btn { display: block; text-align: center; padding: 10px; background: #111; color: #fff; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600; transition: opacity .15s; }
+.btn:hover { opacity: 0.85; }
+.tag-luxury { background: #fce4ec; color: #c62828; }
+.tag-warm { background: #fff3e0; color: #e65100; }
+.tag-trust { background: #e3f2fd; color: #1565c0; }
+.tag-bold { background: #fff9c4; color: #f57f17; }
+</style>
+</head>
+<body>
+<h1>Real Estate Design Gallery</h1>
+<p class="subtitle">4 design variants — click to view full page</p>
+
+<div class="gallery">
+  <div class="card">
+    <div class="preview"><iframe src="index.html"></iframe></div>
+    <div class="info">
+      <h2>Apple</h2>
+      <p>Luxury whitespace, cinematic, premium showcase</p>
+      <span class="tag tag-luxury">LUXURY</span>
+      <a href="index.html" target="_blank" class="btn" style="margin-top:12px;">View Full</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="preview"><iframe src="index-airbnb.html"></iframe></div>
+    <div class="info">
+      <h2>Airbnb</h2>
+      <p>Photography-first, search-centric, warm & inviting</p>
+      <span class="tag tag-warm">WARM</span>
+      <a href="index-airbnb.html" target="_blank" class="btn" style="margin-top:12px;">View Full</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="preview"><iframe src="index-stripe.html"></iframe></div>
+    <div class="info">
+      <h2>Stripe</h2>
+      <p>Trust-focused, polished, financial-grade precision</p>
+      <span class="tag tag-trust">TRUST</span>
+      <a href="index-stripe.html" target="_blank" class="btn" style="margin-top:12px;">View Full</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="preview"><iframe src="index-brutalist.html"></iframe></div>
+    <div class="info">
+      <h2>Neo-Brutalist</h2>
+      <p>Bold, high-contrast, anti-mainstream</p>
+      <span class="tag tag-bold">BOLD</span>
+      <a href="index-brutalist.html" target="_blank" class="btn" style="margin-top:12px;">View Full</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

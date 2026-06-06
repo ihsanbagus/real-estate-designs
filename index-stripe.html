@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropTrust | Premium Real Estate Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --purple: #533afd; --navy: #061b31; --slate: #64748d; --label: #273951; --border: #e5edf5; --brand-dark: #1c1e54; --ruby: #ea2261; --magenta: #f96bee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Source Sans 3', system-ui, sans-serif; color: var(--navy); background: #fff; font-weight: 300; }
+a { text-decoration: none; color: var(--purple); font-size: 14px; font-weight: 400; }
+a:hover { text-decoration: underline; }
+
+.nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 40px; height: 60px; display: flex; align-items: center; justify-content: space-between; border-radius: 0 0 6px 6px; }
+.nav-logo { font-size: 22px; font-weight: 600; color: var(--navy); }
+.nav-logo span { color: var(--purple); }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { font-size: 14px; font-weight: 400; color: var(--navy); text-decoration: none; }
+.nav-links a:hover { color: var(--purple); text-decoration: none; }
+.nav-cta { background: var(--purple); color: #fff !important; padding: 8px 16px; border-radius: 4px; font-size: 16px; font-weight: 400; }
+.nav-cta:hover { background: #4434d4; text-decoration: none; }
+
+.hero { padding: 80px 40px; text-align: center; max-width: 800px; margin: 0 auto; }
+.hero h1 { font-size: 56px; font-weight: 300; line-height: 1.03; letter-spacing: -1.4px; color: var(--navy); margin-bottom: 16px; font-feature-settings: "ss01"; }
+.hero p { font-size: 18px; font-weight: 300; line-height: 1.40; color: var(--slate); margin-bottom: 32px; }
+.hero-ctas { display: flex; gap: 12px; justify-content: center; }
+.btn-primary { background: var(--purple); color: #fff !important; padding: 8px 16px; border-radius: 4px; font-size: 16px; font-weight: 400; }
+.btn-primary:hover { background: #4434d4; text-decoration: none; }
+.btn-ghost { border: 1px solid #b9b9f9; color: var(--purple) !important; padding: 8px 16px; border-radius: 4px; font-size: 16px; font-weight: 400; }
+.btn-ghost:hover { background: rgba(83,58,253,0.05); text-decoration: none; }
+
+.code-block { background: var(--navy); border-radius: 6px; padding: 24px; max-width: 500px; margin: 40px auto 0; text-align: left; box-shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px; }
+.code-block code { font-family: 'Source Code Pro', monospace; font-size: 12px; font-weight: 500; color: #fff; line-height: 2.0; }
+.code-purple { color: var(--magenta); }
+.code-green { color: #15be53; }
+.code-comment { color: var(--slate); }
+
+.section { padding: 80px 40px; }
+.section-alt { background: var(--brand-dark); }
+.section-title { font-size: 32px; font-weight: 300; letter-spacing: -0.64px; line-height: 1.10; text-align: center; margin-bottom: 8px; font-feature-settings: "ss01"; }
+.section-sub { font-size: 18px; font-weight: 300; color: var(--slate); text-align: center; margin-bottom: 48px; }
+.section-alt .section-title { color: #fff; }
+.section-alt .section-sub { color: rgba(255,255,255,0.7); }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1080px; margin: 0 auto; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 980px; margin: 0 auto; }
+
+.card { background: #fff; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; box-shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px; transition: box-shadow .3s; }
+.card:hover { box-shadow: rgba(3,3,39,0.25) 0px 14px 21px -14px, rgba(0,0,0,0.1) 0px 8px 17px -8px; }
+.card-img { width: 100%; height: 220px; object-fit: cover; }
+.card-body { padding: 24px; }
+.card-body h3 { font-size: 22px; font-weight: 300; letter-spacing: -0.22px; line-height: 1.10; color: var(--navy); margin-bottom: 8px; font-feature-settings: "ss01"; }
+.card-body p { font-size: 16px; font-weight: 300; color: var(--slate); line-height: 1.40; margin-bottom: 16px; }
+.card-price { font-size: 26px; font-weight: 300; letter-spacing: -0.26px; color: var(--navy); font-feature-settings: "tnum"; }
+.card-price span { font-size: 14px; color: var(--slate); }
+.card-badge { display: inline-block; background: rgba(21,190,83,0.2); color: #108c3d; padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(21,190,83,0.4); font-size: 10px; font-weight: 300; margin-bottom: 8px; }
+
+.feature-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 32px; }
+.feature-card h3 { font-size: 22px; font-weight: 300; letter-spacing: -0.22px; color: #fff; margin-bottom: 12px; font-feature-settings: "ss01"; }
+.feature-card p { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.7); line-height: 1.40; }
+.feature-icon { font-size: 28px; margin-bottom: 16px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 980px; margin: 0 auto; text-align: center; }
+.stat h3 { font-size: 48px; font-weight: 300; letter-spacing: -0.96px; color: var(--purple); font-feature-settings: "tnum"; }
+.stat p { font-size: 14px; font-weight: 400; color: var(--slate); margin-top: 4px; }
+
+.search-section { background: #f6f9fc; padding: 60px 40px; text-align: center; }
+.search-bar { display: flex; max-width: 540px; margin: 24px auto 0; }
+.search-bar input { flex: 1; border: 1px solid var(--border); border-radius: 4px 0 0 4px; padding: 12px 16px; font-size: 16px; font-family: inherit; font-weight: 300; outline: none; }
+.search-bar input:focus { border-color: var(--purple); }
+.search-bar button { background: var(--purple); color: #fff; border: none; padding: 12px 24px; border-radius: 0 4px 4px 0; font-size: 16px; font-weight: 400; cursor: pointer; font-family: inherit; }
+.search-bar button:hover { background: #4434d4; }
+
+.footer { background: var(--brand-dark); padding: 40px; text-align: center; }
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+.footer-links a { font-size: 14px; color: rgba(255,255,255,0.6); text-decoration: none; }
+.footer-links a:hover { color: #fff; }
+.footer p { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+@media (max-width: 768px) {
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 36px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Prop<span>Trust</span></div>
+  <div class="nav-links">
+    <a href="#properties">Properties</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#developers">API</a>
+    <a href="#" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Real estate infrastructure<br>for the modern era.</h1>
+  <p>The complete platform for property listings, transactions, and portfolio management. Trusted by 10,000+ agencies worldwide.</p>
+  <div class="hero-ctas">
+    <a href="#properties" class="btn-primary">Explore Properties</a>
+    <a href="#" class="btn-ghost">View Documentation</a>
+  </div>
+  <div class="code-block">
+    <code>
+      <span class="code-comment">// Initialize PropTrust</span><br>
+      <span class="code-purple">const</span> client = <span class="code-purple">new</span> <span class="code-green">PropTrust</span>({<br>
+      &nbsp;&nbsp;apiKey: process.env.<span class="code-green">PROPTRUST_API_KEY</span><br>
+      });<br>
+      <span class="code-comment">// → Connected. 847 properties indexed.</span>
+    </code>
+  </div>
+</section>
+
+<section class="section" id="properties">
+  <h2 class="section-title">Featured Properties</h2>
+  <p class="section-sub">Premium listings from verified agents</p>
+  <div class="grid-3">
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=500&q=80" alt="Property">
+      <div class="card-body">
+        <span class="card-badge">VERIFIED</span>
+        <h3>Hillside Modern Villa</h3>
+        <p>Bali, Indonesia · 5 bed · 6 bath · 850 m²</p>
+        <div class="card-price">$2,450,000 <span>· Est. yield 8.2%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80" alt="Property">
+      <div class="card-body">
+        <span class="card-badge">VERIFIED</span>
+        <h3>SCBD Penthouse Suite</h3>
+        <p>Jakarta, Indonesia · 4 bed · 4 bath · 420 m²</p>
+        <div class="card-price">$1,850,000 <span>· Est. yield 6.5%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500&q=80" alt="Property">
+      <div class="card-body">
+        <span class="card-badge">VERIFIED</span>
+        <h3>Oceanfront Estate</h3>
+        <p>Lombok, Indonesia · 6 bed · 7 bath · 1,200 m²</p>
+        <div class="card-price">$3,200,000 <span>· Est. yield 9.1%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="features">
+  <h2 class="section-title">Why PropTrust</h2>
+  <p class="section-sub">Built for agencies, developers, and investors</p>
+  <div class="grid-2">
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Verified Listings</h3>
+      <p>Every property is verified through our 32-point inspection process. Blockchain-registered ownership records ensure transparency.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Real-time Analytics</h3>
+      <p>Track market trends, price movements, and investment yields in real-time. API access for custom dashboards.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Instant Matching</h3>
+      <p>AI-powered buyer-seller matching. Our algorithm analyzes 200+ data points to connect the right buyers with the right properties.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Global Reach</h3>
+      <p>List once, reach buyers in 60+ countries. Multi-currency support, automated translation, and local market expertise.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section search-section">
+  <h2 class="section-title">Find Your Next Investment</h2>
+  <p class="section-sub">Search 500,000+ verified properties worldwide</p>
+  <div class="search-bar">
+    <input type="text" placeholder="Location, property type, or investment range...">
+    <button>Search</button>
+  </div>
+  <div class="stats" style="margin-top: 48px;">
+    <div class="stat"><h3>500K+</h3><p>Listed Properties</p></div>
+    <div class="stat"><h3>60+</h3><p>Countries</p></div>
+    <div class="stat"><h3>$12B+</h3><p>Transaction Volume</p></div>
+    <div class="stat"><h3>99.7%</h3><p>Uptime SLA</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#">About</a><a href="#">Properties</a><a href="#">Pricing</a><a href="#">API Docs</a><a href="#">Careers</a><a href="#">Privacy</a><a href="#">Terms</a>
+  </div>
+  <p>© 2026 PropTrust. All rights reserved.</p>
+</footer>
+</body>
+</html>

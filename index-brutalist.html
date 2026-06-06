@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRUTAL PROPERTY | No BS Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root { --yellow: #FFE500; --red: #FF2D2D; --black: #0A0A0A; --white: #FAFAFA; --blue: #0057FF; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--yellow); color: var(--black); font-family: 'Space Mono', 'Courier New', monospace; line-height: 1.4; }
+h1, h2, h3, .display { font-family: 'Archivo Black', Impact, sans-serif; text-transform: uppercase; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+.navbar { background: var(--black); color: var(--yellow); padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+.navbar .container { display: flex; justify-content: space-between; align-items: center; }
+.navbar a { color: var(--yellow); text-decoration: none; margin-left: 20px; font-family: 'Space Mono', monospace; font-size: 14px; }
+.navbar a:hover { color: var(--red); }
+
+.marquee { background: var(--red); color: var(--white); padding: 10px 0; text-align: center; font-weight: bold; font-size: 14px; overflow: hidden; white-space: nowrap; }
+.marquee span { display: inline-block; animation: scroll 20s linear infinite; }
+@keyframes scroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+.hero { padding: 80px 0; border-bottom: 5px solid var(--black); }
+.hero .container { display: flex; align-items: center; gap: 40px; }
+.hero-text { flex: 1; }
+.hero-text h1 { font-size: 52px; margin-bottom: 20px; line-height: 1.1; }
+.hero-text h1 span { color: var(--red); }
+.hero-text p { font-size: 18px; margin-bottom: 30px; }
+.hero-img { flex: 1; }
+.hero-img img { width: 100%; border: 5px solid var(--black); box-shadow: 12px 12px 0px var(--black); filter: grayscale(100%); transition: filter .3s; }
+.hero-img img:hover { filter: grayscale(0); }
+
+.btn-brutal { background: var(--red); color: var(--white); border: 3px solid var(--black); box-shadow: 6px 6px 0px var(--black); padding: 15px 30px; font-weight: bold; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 16px; display: inline-block; text-decoration: none; transition: all .15s; }
+.btn-brutal:hover { box-shadow: 3px 3px 0px var(--black); transform: translate(3px, 3px); }
+.btn-brutal-blue { background: var(--blue); }
+.btn-brutal-dark { background: var(--black); color: var(--yellow); }
+
+.brutal-card { background: var(--white); border: 3px solid var(--black); box-shadow: 8px 8px 0px var(--black); padding: 30px; transition: all .15s; }
+.brutal-card:hover { box-shadow: 4px 4px 0px var(--black); transform: translate(4px, 4px); }
+
+.section { padding: 80px 0; }
+.section-title { text-align: center; margin-bottom: 60px; font-size: 36px; }
+.section-title:after { content: ''; display: block; width: 100px; height: 5px; background: var(--red); margin: 20px auto; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.property-card { position: relative; }
+.property-card img { width: 100%; height: 240px; object-fit: cover; border: 3px solid var(--black); }
+.property-info { padding: 20px 0; }
+.property-info h3 { font-size: 20px; margin-bottom: 8px; }
+.property-info .location { font-size: 14px; color: #555; margin-bottom: 8px; }
+.property-info .price { font-size: 28px; font-weight: bold; color: var(--red); font-family: 'Archivo Black', Impact, sans-serif; }
+.property-info .details { display: flex; gap: 16px; margin-top: 8px; font-size: 13px; }
+.price-tag { position: absolute; top: -15px; right: 20px; background: var(--black); color: var(--yellow); padding: 5px 15px; font-weight: bold; transform: rotate(-2deg); font-size: 14px; }
+
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.feature { text-align: left; }
+.feature h3 { font-size: 20px; margin-bottom: 12px; }
+.feature p { font-size: 14px; }
+
+.stats { display: flex; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-number { font-size: 42px; font-weight: bold; color: var(--red); font-family: 'Archivo Black', Impact, sans-serif; }
+
+.search-section { background: var(--black); color: var(--yellow); }
+.search-section .section-title { color: var(--yellow); }
+.search-section .section-title:after { background: var(--yellow); }
+.search-bar { display: flex; max-width: 600px; margin: 0 auto; }
+.search-bar input { flex: 1; padding: 15px; border: 3px solid var(--yellow); background: var(--black); color: var(--yellow); font-family: inherit; font-size: 16px; outline: none; }
+.search-bar button { background: var(--yellow); color: var(--black); border: 3px solid var(--yellow); padding: 15px 30px; font-family: inherit; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+
+.cta-section { background: var(--red); color: var(--white); text-align: center; }
+.cta-section h2 { font-size: 42px; margin-bottom: 16px; }
+.cta-section p { font-size: 18px; margin-bottom: 30px; }
+
+.footer { background: var(--black); color: var(--yellow); padding: 40px 0; text-align: center; }
+.footer a { color: var(--yellow); }
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .hero .container { flex-direction: column; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
+  .hero-text h1 { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <strong style="font-size:20px;">BRUTAL PROPERTY</strong>
+    <div><a href="#properties">PROPERTIES</a><a href="#features">FEATURES</a><a href="#search">SEARCH</a><a href="#contact">CONTACT</a></div>
+  </div>
+</nav>
+
+<div class="marquee"><span>🔥 HOT LISTING: Villa Ubud Rp 8.5M/bulan — PENTHOUSE SCBD Rp 85M/bulan — BEACHFRONT LOMBOK Rp 28M/bulan — LIMITED TIME 🔥</span></div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <h1>NO BS.<br>JUST <span>BRUTAL</span><br>DEALS.</h1>
+      <p>Properti premium tanpa basi. Harga transparan. Agent terverifikasi. Semua yang lo butuh buat temukan properti impian — no fluff, no filler, no bullshit.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#properties" class="btn-brutal">Lihat Properti</a>
+        <a href="#contact" class="btn-brutal btn-brutal-blue">Konsultasi Gratis</a>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><div class="stat-number">500+</div><div>Properti</div></div>
+        <div class="stat-item"><div class="stat-number">10K+</div><div>Client</div></div>
+        <div class="stat-item"><div class="stat-number">98%</div><div>Satisfaction</div></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" alt="Property">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="properties">
+  <div class="container">
+    <h2 class="section-title">Featured Properties</h2>
+    <div class="grid-3">
+      <div class="brutal-card property-card">
+        <div class="price-tag">HOT 🔥</div>
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=80" alt="Villa">
+        <div class="property-info">
+          <h3>Modern Villa Ubud</h3>
+          <p class="location">📍 Bali, Indonesia</p>
+          <div class="price">Rp 12.500.000/bln</div>
+          <div class="details"><span>5 Beds</span><span>6 Baths</span><span>850 m²</span></div>
+          <a href="#" class="btn-brutal" style="margin-top:16px;display:block;text-align:center;">LIHAT DETAIL</a>
+        </div>
+      </div>
+      <div class="brutal-card property-card">
+        <div class="price-tag">NEW</div>
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80" alt="Penthouse">
+        <div class="property-info">
+          <h3>SCBD Penthouse</h3>
+          <p class="location">📍 Jakarta Selatan</p>
+          <div class="price">Rp 85.000.000/bln</div>
+          <div class="details"><span>4 Beds</span><span>4 Baths</span><span>420 m²</span></div>
+          <a href="#" class="btn-brutal" style="margin-top:16px;display:block;text-align:center;">LIHAT DETAIL</a>
+        </div>
+      </div>
+      <div class="brutal-card property-card">
+        <div class="price-tag">9.1% YIELD</div>
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500&q=80" alt="Estate">
+        <div class="property-info">
+          <h3>Oceanfront Estate</h3>
+          <p class="location">📍 Lombok, Indonesia</p>
+          <div class="price">Rp 28.000.000/bln</div>
+          <div class="details"><span>6 Beds</span><span>7 Baths</span><span>1.200 m²</span></div>
+          <a href="#" class="btn-brutal" style="margin-top:16px;display:block;text-align:center;">LIHAT DETAIL</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" style="background: var(--white);">
+  <div class="container">
+    <h2 class="section-title">Kenapa Brutal?</h2>
+    <div class="features">
+      <div class="brutal-card feature">
+        <h3>💰 HARGA TRANSPARAN</h3>
+        <p>Semua harga sudah termasuk fee. No hidden charges. No surprise costs. Apa yang lo lihat, itu yang lo bayar. Period.</p>
+      </div>
+      <div class="brutal-card feature">
+        <h3>✅ AGENT TERVERIFIKASI</h3>
+        <p>Semua agent udah melalui background check & 47-point verification. Kualifikasi, track record, semua clear.</p>
+      </div>
+      <div class="brutal-card feature">
+        <h3>⚡ INSTANT VIEWING</h3>
+        <p>Booking property tour dalam 1 klik. Same-day viewing available. No waiting, no bureaucracy.</p>
+      </div>
+      <div class="brutal-card feature">
+        <h3>📊 DATA REAL</h3>
+        <p>Market analysis, yield projections, price history — semua data real-time. Keputusan lo based on facts, bukan hype.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section search-section" id="search">
+  <div class="container">
+    <h2 class="section-title">Cari Properti</h2>
+    <div class="search-bar">
+      <input type="text" placeholder="Lokasi, tipe properti, budget...">
+      <button>CARI</button>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section" id="contact">
+  <div class="container">
+    <h2>SIAP TEMUKAN PROPERTI IMPIAN?</h2>
+    <p>Konsultasi gratis dengan agent premium kami. No commitment, no pressure.</p>
+    <a href="#" class="btn-brutal btn-brutal-dark">KONSULTASI SEKARANG</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="#">About</a><a href="#">Properties</a><a href="#">Agents</a><a href="#">Careers</a><a href="#">Privacy</a><a href="#">Terms</a>
+    </div>
+    <p>© 2026 BRUTAL PROPERTY. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
